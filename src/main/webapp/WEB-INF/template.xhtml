@@ -26,7 +26,7 @@
         <div class="sidebar">
             <div class="sidebar-brand">
                 <ui:insert name="avatar-area">
-                    <div class="avatar" onclick="openModal()" title="Profilimi Görüntüle">%#129658;</div>
+                    <h:link outcome="/app/dashboard" styleClass="avatar" title="Profilime Git">🩺</h:link>
                 </ui:insert>
                 <h5>#{loginBean.loggedInUser.username}</h5>
                 <small>Hasta Portalı</small>
@@ -47,7 +47,7 @@
                 </h:link>
 
                 <h:link outcome="send_message" styleClass="#{view.viewId.contains('send_message') ? 'active' : ''}">
-                    <span class="nav-icon"><i class="fas fa-envelope"></i></span> Messagelarım
+                    <span class="nav-icon"><i class="fas fa-envelope"></i></span> Mesajlarım
                 </h:link>
 
                 <h:link outcome="game_room" styleClass="#{view.viewId.contains('game_room.xhtml') ? 'active' : ''}">

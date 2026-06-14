@@ -14,6 +14,9 @@ public class GameRoom implements Serializable {
     @Column(name = "active_word")
     private String activeWord;
 
+    @Column(name = "room_code", unique = true, nullable = false, length = 12)
+    private String roomCode;
+
     @Column(name = "drawer_user_id")
     private Long drawerUserId;
 
@@ -28,6 +31,8 @@ public class GameRoom implements Serializable {
     public void setId(Long id)                 { this.id = id; }
     public String getActiveWord()              { return activeWord; }
     public void setActiveWord(String k)        { this.activeWord = k; }
+    public String getRoomCode()                { return roomCode; }
+    public void setRoomCode(String roomCode)   { this.roomCode = roomCode; }
     public Long getDrawerUserId()              { return drawerUserId; }
     public void setDrawerUserId(Long id)       { this.drawerUserId = id; }
     public Integer getDuration()               { return duration; }

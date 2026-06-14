@@ -63,13 +63,14 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: #1e293b
 .dtable thead th { padding: 10px 18px; font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #94a3b8; border: none; text-align: left; }
 .dtable tbody tr { border-bottom: 1px solid #f1f5f9; transition: background 0.15s; }
 .dtable tbody tr:hover { background: #f8fafc; }
-.dtable tbody td { padding: 12px 18px; font-size: 0.85rem; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dtable tbody td { padding: 12px 18px; font-size: 0.85rem; vertical-align: middle; overflow: visible; text-overflow: clip; white-space: normal; }
 
-#patientTabloForm .dtable th:nth-child(1), #patientTabloForm .dtable td:nth-child(1) { width: 22%; }
+#patientTabloForm .dtable th:nth-child(1), #patientTabloForm .dtable td:nth-child(1) { width: 18%; }
 #patientTabloForm .dtable th:nth-child(2), #patientTabloForm .dtable td:nth-child(2) { width: 28%; }
-#patientTabloForm .dtable th:nth-child(3), #patientTabloForm .dtable td:nth-child(3) { width: 20%; }
-#patientTabloForm .dtable th:nth-child(4), #patientTabloForm .dtable td:nth-child(4) { width: 20%; }
-#patientTabloForm .dtable th:nth-child(5), #patientTabloForm .dtable td:nth-child(5) { width: 10%; text-align: center; }
+#patientTabloForm .dtable th:nth-child(3), #patientTabloForm .dtable td:nth-child(3) { width: 22%; }
+#patientTabloForm .dtable th:nth-child(4), #patientTabloForm .dtable td:nth-child(4) { width: 12%; }
+#patientTabloForm .dtable th:nth-child(5), #patientTabloForm .dtable td:nth-child(5) { width: 14%; text-align: left; }
+#patientTabloForm .dtable th:nth-child(6), #patientTabloForm .dtable td:nth-child(6) { width: 6%; text-align: center; }
 
 .panel-messages .dtable th:nth-child(1), .panel-messages .dtable td:nth-child(1) { width: 20%; }
 .panel-messages .dtable th:nth-child(2), .panel-messages .dtable td:nth-child(2) { width: 50%; }
@@ -77,6 +78,13 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: #1e293b
 .panel-messages .dtable th:nth-child(4), .panel-messages .dtable td:nth-child(4) { width: 15%; text-align: right; }
 
 .avatar-sm { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; font-weight: 800; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.patient-identity { display:flex; align-items:center; gap:10px; min-width:0; }
+.patient-name { font-weight:700; overflow-wrap:anywhere; }
+.health-note { color:#e11d48; font-weight:700; font-size:0.76rem; line-height:1.35; background:#fff1f2; border:1px solid #fecdd3; padding:6px 9px; border-radius:8px; display:inline-flex; align-items:flex-start; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.muted-text { color:#94a3b8; font-size:0.75rem; }
+.contact-stack { font-size:0.78rem; color:#64748b; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }
+.profile-stack { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.birth-date { color:#64748b; font-size:0.8rem; overflow-wrap:anywhere; }
 .tag { border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; display: inline-block; }
 .tag-blue { background:#dbeafe;color:#1d4ed8; }
 .tag-green { background:#dcfce7;color:#15803d; }

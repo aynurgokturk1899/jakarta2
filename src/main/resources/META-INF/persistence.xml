@@ -12,6 +12,9 @@
     <class>entity.Message</class>
     <class>entity.MedicationSchedule</class>
     <class>entity.MealSchedule</class>
+    <class>entity.GameRoom</class>
+    <class>entity.GameWord</class>
+    <class>entity.GameHistory</class>
 
     <properties>
         <property name="jakarta.persistence.schema-generation.database.action" value="none"/>

@@ -25,7 +25,12 @@ public class GameEndpoint {
     private GameFacadeLocal gameFacade;
     @OnOpen
     public void onOpen(Session session, @PathParam("roomId") String roomId) {
-        RoomState room = rooms.computeIfAbsent(roomId, k -> new RoomState());
+        RoomState room = rooms.computeIfAbsent(roomId, k -> {
+            RoomState state = new RoomState();
+            state.setRoomCode(roomId);
+            return state;
+        });
+        ensurePersistentRoom(roomId);
         room.addSession(session);
 
         // Yeni gelen oyuncuya mevcut çizim geçmişini gönder
@@ -87,6 +92,7 @@ public class GameEndpoint {
 
                 case "KELIME_SECILDI": {
                     String word = v.getString("kelime", "");
+                    if (!gameFacade.isValidWord(word)) return;
                     room.setActiveWord(word);
                     room.setRoundActive(true);
                     broadcast(room,
@@ -156,6 +162,10 @@ public class GameEndpoint {
                 null);
 
         List<String> words = gameFacade.threeWords();
+        if (words.isEmpty()) {
+            broadcast(room, "{\"tip\":\"SISTEM\",\"mesaj\":\"Kelime havuzu bos. Veritabanina game_words kaydi ekleyin.\"}", null);
+            return;
+        }
         String wordsJson = words.stream()
                 .map(k -> "\"" + k + "\"")
                 .collect(Collectors.joining(",", "[", "]"));
@@ -240,9 +250,23 @@ public class GameEndpoint {
         }, 6, TimeUnit.SECONDS);
     }
     private void endGame(RoomState room) {
+        if (!room.isHistorySaved()) {
+            gameFacade.saveHistory(room.getRoomCode(), room.getPlayerNames(), room.getRankingJson(), room.getRoundNumber());
+            room.setHistorySaved(true);
+        }
         broadcast(room,
                 "{\"tip\":\"OYUN_BITTI\",\"siralama\":" + room.getRankingJson() + "}",
                 null);
+    }
+
+    private void ensurePersistentRoom(String roomId) {
+        try {
+            if (gameFacade.findRoomByCode(roomId) == null) {
+                gameFacade.createRoom(roomId);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
     private int calculateScore(int remainingTime, int totalTime, int correctGuessCount) {
         int base = correctGuessCount == 0 ? 100 : correctGuessCount == 1 ? 80 : 60;

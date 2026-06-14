@@ -5,14 +5,19 @@
                 xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
                 xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
 
-    <ui:define name="title">Message Merkezi - Sağlık Takip</ui:define>
+    <ui:define name="title">Mesaj Merkezi - Sağlık Takip</ui:define>
+
+    <ui:define name="metadata">
+        <f:viewParam name="recipientId" value="#{messageBean.recipientId}" />
+        <f:viewAction action="#{messageBean.loadSelectedRecipient}" />
+    </ui:define>
 
     <ui:define name="extra-css">
         <h:outputStylesheet library="css" name="expert-messages.css" />
     </ui:define>
 
     <ui:define name="header-text">
-        <h3><i class="fas fa-envelope me-2" style="color:var(--blue);"></i>Message Merkezi</h3>
+        <h3><i class="fas fa-envelope me-2" style="color:var(--blue);"></i>Mesaj Merkezi</h3>
         <p>Hastalarınız ve meslektaşlarınızla güvenli iletişim</p>
     </ui:define>
 
@@ -48,7 +53,7 @@
                 <div class="panel-card" style="animation-delay:0.1s;">
                     <div class="panel-header">
                         <div class="panel-title">
-                            <span><i class="fas fa-paper-plane" style="color:var(--blue);"></i> Yeni Message Gönder</span>
+                            <span><i class="fas fa-paper-plane" style="color:var(--blue);"></i> Yeni Mesaj Gönder</span>
                         </div>
                     </div>
                     <div class="panel-body">
@@ -59,7 +64,9 @@
                                 <h:panelGroup rendered="#{not empty messageBean.selectedRecipient}" layout="block">
                                     <div class="recipient-box">
                                         <i class="fas fa-user-circle"></i> #{messageBean.selectedRecipient.username}
-                                        <span style="background:#bfdbfe;color:#1d4ed8;border-radius:6px;padding:1px 8px;font-size:0.65rem;font-weight:700;margin-left:4px;">#{messageBean.selectedRecipient.role}</span>
+                                        <span style="background:#bfdbfe;color:#1d4ed8;border-radius:6px;padding:1px 8px;font-size:0.65rem;font-weight:700;margin-left:4px;">
+                                            #{messageBean.selectedRecipient.role eq 'DOCTOR' ? 'Doktor' : messageBean.selectedRecipient.role eq 'DIETITIAN' ? 'Diyetisyen' : 'Hasta'}
+                                        </span>
                                     </div>
                                     <h:inputHidden value="#{messageBean.recipientId}"/>
                                 </h:panelGroup>
@@ -77,8 +84,8 @@
                                 </h:panelGroup>
                             </div>
                             <div class="mb-4">
-                                <label class="form-label-custom">Message İçeriği</label>
-                                <h:inputTextarea value="#{messageBean.messageContent}" styleClass="textarea-custom" p:placeholder="Messageınızı buraya yazın..." required="true"/>
+                                <label class="form-label-custom">Mesaj İçeriği</label>
+                                <h:inputTextarea value="#{messageBean.messageContent}" styleClass="textarea-custom" p:placeholder="Mesajınızı buraya yazın..." required="true"/>
                             </div>
                             <h:commandButton action="#{messageBean.sendMessage}" styleClass="btn-send" value="Gönder ✈"/>
                         </h:form>
@@ -90,7 +97,7 @@
                 <div class="panel-card" style="animation-delay:0.2s;">
                     <div class="panel-header">
                         <div class="panel-title">
-                            <span><i class="fas fa-inbox" style="color:#d97706;"></i> Gelen Messagelar</span>
+                            <span><i class="fas fa-inbox" style="color:#d97706;"></i> Gelen Mesajlar</span>
                             <span class="count-badge">#{messageBean.incomingMessages.size()} mesaj</span>
                         </div>
                     </div>
@@ -105,7 +112,10 @@
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <div class="d-flex align-items-center gap-2">
                                                 <div class="msg-avatar" style="background:#{m.sender.role eq 'DOCTOR' ? '#dbeafe' : m.sender.role eq 'DIETITIAN' ? '#dcfce7' : '#f3e8ff'}; color:#{m.sender.role eq 'DOCTOR' ? '#2563eb' : m.sender.role eq 'DIETITIAN' ? '#16a34a' : '#7c3aed'};">#{m.sender.username.substring(0,1).toUpperCase()}</div>
-                                                <div><div class="msg-sender">#{m.sender.username}</div><span class="msg-rolee-tag">#{m.sender.role}</span></div>
+                                                <div>
+                                                    <div class="msg-sender">#{m.sender.username}</div>
+                                                    <span class="msg-rolee-tag">#{m.sender.role eq 'DOCTOR' ? 'Doktor' : m.sender.role eq 'DIETITIAN' ? 'Diyetisyen' : 'Hasta'}</span>
+                                                </div>
                                             </div>
                                             <span class="msg-date">#{m.sentAt}</span>
                                         </div>

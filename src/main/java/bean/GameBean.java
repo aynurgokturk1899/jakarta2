@@ -1,8 +1,10 @@
 package bean;
 
+import entity.GameHistory;
 import entity.GameRoom;
 import facadeLocal.GameFacadeLocal;
 import jakarta.ejb.EJB;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
@@ -30,6 +32,8 @@ public class GameBean implements Serializable {
 
     private final List<Object> playerList;
     private final List<Object> messageList;
+    private List<GameRoom> availableRooms = new ArrayList<>();
+    private List<GameHistory> gameHistory = new ArrayList<>();
 
     public GameBean() {
         playerList = new ArrayList<>();
@@ -48,6 +52,16 @@ public class GameBean implements Serializable {
         messageList.add(new MessageMock("Mehmet", "acil", false));
     }
 
+    @PostConstruct
+    public void init() {
+        refreshGameLobby();
+    }
+
+    public void refreshGameLobby() {
+        availableRooms = gameFacade.availableRooms();
+        gameHistory = gameFacade.latestHistory();
+    }
+
     public String createRoomAndJoin() {
         User user = getCurrentUser();
         if (user == null) return "/auth/login.xhtml?faces-redirect=true";
@@ -59,13 +73,26 @@ public class GameBean implements Serializable {
 
         areYouDrawing = true;
 
-        return "game_room?faces-redirect=true&odaId=" + currentRoom.getId();
+        return "game_room?faces-redirect=true&oda=" + currentRoom.getRoomCode();
+    }
+
+    public String joinRoomByCode(String roomCode) {
+        User user = getCurrentUser();
+        if (user == null) return "/auth/login.xhtml?faces-redirect=true";
+
+        currentRoom = gameFacade.findRoomByCode(roomCode);
+        if (currentRoom == null) {
+            currentRoom = gameFacade.createRoom(roomCode);
+        }
+        areYouDrawing = false;
+        return "game_room?faces-redirect=true&oda=" + currentRoom.getRoomCode();
     }
 
     public String joinRoom(Long odaId) {
         currentRoom = gameFacade.findRoom(odaId);
         areYouDrawing = false;
-        return "game_room?faces-redirect=true&odaId=" + odaId;
+        String roomCode = currentRoom != null ? currentRoom.getRoomCode() : String.valueOf(odaId);
+        return "game_room?faces-redirect=true&oda=" + roomCode;
     }
 
     public void sendGuess() {
@@ -108,6 +135,8 @@ public class GameBean implements Serializable {
     public List<Object> getPlayerList() { return playerList; }
     public List<Object> getMessageList() { return messageList; }
     public GameRoom getCurrentRoom() { return currentRoom; }
+    public List<GameRoom> getAvailableRooms() { return availableRooms; }
+    public List<GameHistory> getGameHistory() { return gameHistory; }
 
     // --- MOCK INNER CLASSES ---
     public static class PlayerMock {

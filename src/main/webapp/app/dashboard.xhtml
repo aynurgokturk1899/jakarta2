@@ -12,7 +12,7 @@
 
     <ui:define name="avatar-area">
         <div class="avatar" onclick="openModal()" title="Profilimi Görüntüle">🩺</div>
-        <div class="avatar-tooltip">profile tıkla</div>
+        <div class="avatar-tooltip">Profili aç</div>
     </ui:define>
 
     <ui:define name="content">
@@ -24,7 +24,7 @@
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
                 <span class="day-badge"><span class="status-dot"></span>#{patientBean.todayName}</span>
-                <span style="background:#134e4a;color:#5eead4;border-radius:30px;padding:6px 16px;font-size:0.78rem;font-weight:700;">PATIENT</span>
+                <span style="background:#134e4a;color:#5eead4;border-radius:30px;padding:6px 16px;font-size:0.78rem;font-weight:700;">HASTA</span>
             </div>
         </div>
 
@@ -38,7 +38,7 @@
                         <div style="font-size:0.8rem;color:#64748b;margin-top:3px;"><i class="fas fa-hospital me-1"></i>#{patientBean.assignedDoctor.hospital}</div>
                     </h:panelGroup>
                     <h:panelGroup rendered="#{empty patientBean.assignedDoctor}">
-                        <div style="color:#94a3b8;font-size:0.85rem;">Henüz atanmış doctor yok</div>
+                        <div style="color:#94a3b8;font-size:0.85rem;">Henüz atanmış doktor yok</div>
                     </h:panelGroup>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                         <div style="font-size:0.8rem;color:#64748b;margin-top:3px;"><i class="fas fa-hospital me-1"></i>#{patientBean.assignedDietitian.hospital}</div>
                     </h:panelGroup>
                     <h:panelGroup rendered="#{empty patientBean.assignedDietitian}">
-                        <div style="color:#94a3b8;font-size:0.85rem;">Henüz atanmış dietitian yok</div>
+                        <div style="color:#94a3b8;font-size:0.85rem;">Henüz atanmış diyetisyen yok</div>
                     </h:panelGroup>
                 </div>
             </div>
@@ -132,7 +132,7 @@
                     <div class="section-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-gamepad"></i></div>
                     <div>
                         <div style="font-weight:800;font-size:0.95rem;">Sağlık Eğlence &amp; Çizim Odası</div>
-                        <div style="font-size:0.75rem;color:#94a3b8;">Diğer patientlarla kelime tahmin yarışı</div>
+                        <div style="font-size:0.75rem;color:#94a3b8;">Diğer hastalarla kelime tahmin yarışı</div>
                     </div>
                 </div>
                 <h:link outcome="game_room" styleClass="btn-outline-sm btn-teal" style="background:#fff7ed;color:#c2410c;border-color:#ffedd5;text-decoration:none;display:inline-flex;align-items:center;">
@@ -140,14 +140,14 @@
                 </h:link>
             </div>
             <div style="padding:12px;font-size:0.85rem;color:#64748b;line-height:1.5;">
-                <i class="fas fa-info-circle text-warning me-1"></i> Sağlık terimlerini tuval üzerine çizerek anlatın veya gelen çizimleri doğru tahmin ederek scoreları toplayın!
+                <i class="fas fa-info-circle text-warning me-1"></i> Sağlık terimlerini tuval üzerine çizerek anlatın veya gelen çizimleri doğru tahmin ederek puan toplayın!
             </div>
         </div>
 
         <div class="msg-cta">
             <div class="msg-cta-text">
                 <h5>Uzmanlarınıza Soru Sorun</h5>
-                <p>Doktor veya dietitianinize doğrudan mesaj gönderin</p>
+                <p>Doktorunuza veya diyetisyeninize doğrudan mesaj gönderin</p>
                 <h:panelGroup rendered="#{messageBean.incomingMessages.size() gt 0}" layout="block">
                     <span class="msg-badge" style="margin-top:8px;display:inline-block;">
                         <i class="fas fa-bell me-1"></i>#{messageBean.incomingMessages.size()} okunmamış mesaj
@@ -155,7 +155,7 @@
                 </h:panelGroup>
             </div>
             <h:link outcome="send_message" styleClass="btn-cta">
-                <i class="fas fa-paper-plane"></i> Messagelarıma Git
+                <i class="fas fa-paper-plane"></i> Mesajlarıma Git
             </h:link>
         </div>
 
@@ -230,7 +230,7 @@
                                 <label class="profil-label">Mevcut Hastalıklar / Sağlık Notları</label>
                                 <h:inputTextarea value="#{profileBean.healthInfo}"
                                                  styleClass="profil-input" rows="3"
-                                                 placeholder="Varsa kronik patientlıklarınızı veya belirtmek istediğiniz notları yazınız..."/>
+                                                 placeholder="Varsa kronik hastalıklarınızı veya belirtmek istediğiniz notları yazınız..."/>
                             </div>
                             <div class="col-6">
                                 <label class="profil-label">Boy (cm)</label>

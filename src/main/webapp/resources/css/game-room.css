@@ -104,6 +104,254 @@
     text-transform: uppercase;
 }
 
+.roomPicker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.roomPickerTitle,
+.historyTitle {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240,244,255,0.5);
+}
+
+#roomForm {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+    gap: 10px;
+}
+
+.roomChoiceBtn {
+    appearance: none;
+    min-height: 44px;
+    border: 1px solid rgba(255,215,0,0.28);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255,107,53,0.18), rgba(96,165,250,0.13));
+    color: var(--beyaz);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 22px rgba(0,0,0,0.18);
+    transition: transform 0.18s, border-color 0.18s, background 0.18s, color 0.18s;
+}
+
+.roomChoiceBtn:hover {
+    border-color: var(--sari);
+    background: linear-gradient(135deg, rgba(255,107,53,0.32), rgba(255,215,0,0.18));
+    color: var(--sari);
+    transform: translateY(-2px);
+}
+
+.roomChoiceBtn:active {
+    transform: translateY(0);
+}
+
+.historyPanel {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.historyHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.historySubtitle {
+    margin-top: 3px;
+    color: rgba(240,244,255,0.48);
+    font-size: 12px;
+}
+
+.historyOpenBtn {
+    appearance: none;
+    border: 1px solid rgba(255,107,53,0.35);
+    border-radius: 12px;
+    background: rgba(255,107,53,0.14);
+    color: var(--turuncu);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 10px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+
+.historyOpenBtn:hover {
+    background: var(--turuncu);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.historyModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(10,12,28,0.72);
+    backdrop-filter: blur(8px);
+}
+
+.historyModal.acik {
+    display: flex;
+}
+
+.historyDialog {
+    width: min(760px, 100%);
+    max-height: min(680px, 86vh);
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    background: #1f2036;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 28px 100px rgba(0,0,0,0.45);
+    overflow: hidden;
+}
+
+.historyDialogHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(135deg, rgba(255,107,53,0.16), rgba(96,165,250,0.08));
+}
+
+.historyDialogTitle {
+    font-family: 'Righteous', cursive;
+    color: var(--sari);
+    font-size: 24px;
+}
+
+.historyDialogSub {
+    margin-top: 4px;
+    color: rgba(240,244,255,0.52);
+    font-size: 13px;
+}
+
+.historyCloseBtn {
+    appearance: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.07);
+    color: var(--beyaz);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.historyDialogBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.historyCard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.historyCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.historyRoomPill,
+.historyRoundPill {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.historyRoomPill {
+    background: rgba(255,107,53,0.18);
+    color: var(--turuncu);
+}
+
+.historyRoundPill {
+    background: rgba(96,165,250,0.15);
+    color: var(--mavi);
+}
+
+.historyCardPlayers,
+.historyCardRanking {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.historyCardPlayers span,
+.historyCardRanking span {
+    color: rgba(240,244,255,0.46);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.historyCardPlayers strong {
+    color: var(--beyaz);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.historyCardRanking code {
+    display: block;
+    color: rgba(240,244,255,0.75);
+    background: rgba(0,0,0,0.18);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.historyEmpty {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(240,244,255,0.55);
+    font-size: 13px;
+    text-align: center;
+}
+
+.modalEmpty {
+    margin: 10px;
+}
+
 .btnGiris {
     margin-top: 8px;
     padding: 16px;

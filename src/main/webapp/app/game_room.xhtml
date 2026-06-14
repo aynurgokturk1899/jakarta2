@@ -8,6 +8,7 @@
 
     <ui:define name="extra-css">
         <h:outputStylesheet library="css" name="game-room.css" />
+        <h:outputStylesheet library="css" name="game-room-polish.css" />
     </ui:define>
 
     <ui:define name="content">
@@ -26,9 +27,70 @@
                     <label for="odaInput">Oda Kodu</label>
                     <input type="text" id="odaInput" placeholder="ör: KEDI42" maxlength="12" class="roomCodeInput" onkeydown="if(event.key==='Enter') joinRoom()"/>
 
+                    <div class="roomPicker">
+                        <div class="roomPickerTitle">Açık Odalar</div>
+                        <div id="roomForm">
+                            <ui:repeat value="#{gameBean.availableRooms}" var="room">
+                                <button type="button"
+                                        class="roomChoiceBtn"
+                                        onclick="joinSpecificRoom('#{room.roomCode}')">#{room.roomCode}</button>
+                            </ui:repeat>
+                        </div>
+                    </div>
+
                     <button type="button" class="btnGiris" id="btnGiris" onclick="joinRoom()">
                         OYUNA GİR →
                     </button>
+                </div>
+
+                <div class="historyPanel">
+                    <div class="historyHeader">
+                        <div>
+                            <div class="historyTitle">Oyun Geçmişi</div>
+                            <div class="historySubtitle">Son biten oyunların özetleri</div>
+                        </div>
+                        <button type="button" class="historyOpenBtn" onclick="openHistoryModal()">
+                            Oyun Geçmişi
+                        </button>
+                    </div>
+                    <h:panelGroup rendered="#{empty gameBean.gameHistory}">
+                        <div class="historyEmpty">Henüz oyun geçmişi yok.</div>
+                    </h:panelGroup>
+                </div>
+
+                <div id="historyModal" class="historyModal" onclick="closeHistoryModalOnBackdrop(event)">
+                    <div class="historyDialog">
+                        <div class="historyDialogHeader">
+                            <button type="button" class="historyCloseBtn" onclick="closeHistoryModal()">×</button>
+                            <div class="historyAvatarLg">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="historyDialogTitle">Oyun Geçmişi</div>
+                            <div class="historyDialogSub">Tamamlanan odalar ve sıralamalar</div>
+                        </div>
+
+                        <div class="historyDialogBody">
+                            <h:panelGroup rendered="#{empty gameBean.gameHistory}">
+                                <div class="historyEmpty modalEmpty">Henüz oyun geçmişi yok.</div>
+                            </h:panelGroup>
+                            <ui:repeat value="#{gameBean.gameHistory}" var="history">
+                                <div class="historyCard">
+                                    <div class="historyCardTop">
+                                        <span class="historyRoomPill">Oda #{history.roomCode}</span>
+                                        <span class="historyRoundPill">#{history.roundCount} tur</span>
+                                    </div>
+                                    <div class="historyCardPlayers">
+                                        <span>Oyuncular</span>
+                                        <strong>#{history.players}</strong>
+                                    </div>
+                                    <div class="historyCardRanking">
+                                        <span>Sıralama</span>
+                                        <code><h:outputText value="#{history.rankingJson}" /></code>
+                                    </div>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -131,6 +193,14 @@
             var oyuncular     = {};
             var renkler = ['#222222','#ffffff','#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#a855f7','#ec4899','#6b7280'];
             var emojiler = ['🦊','🐸','🐼','🦁','🐯','🦋','🐳','🦄'];
+            var initialRoomCode = '#{empty param.oda ? "" : param.oda}';
+
+            window.addEventListener('load', function() {
+                if (initialRoomCode) {
+                    document.getElementById('odaInput').value = initialRoomCode;
+                    joinRoom();
+                }
+            });
 
             // ── GİRİŞ ─────────────────────────────────────────────
             function joinRoom() {
@@ -146,6 +216,25 @@
                 renkPaletiOlustur();
                 canvasBaslat();
                 wsBaslat();
+            }
+
+            function joinSpecificRoom(roomCode) {
+                document.getElementById('odaInput').value = roomCode;
+                joinRoom();
+            }
+
+            function openHistoryModal() {
+                var modal = document.getElementById('historyModal');
+                if (modal) modal.className = 'historyModal acik';
+            }
+
+            function closeHistoryModal() {
+                var modal = document.getElementById('historyModal');
+                if (modal) modal.className = 'historyModal';
+            }
+
+            function closeHistoryModalOnBackdrop(event) {
+                if (event.target &amp;&amp; event.target.id === 'historyModal') closeHistoryModal();
             }
 
             // ── WEBSOCKET ─────────────────────────────────────────
@@ -229,13 +318,13 @@
                         break;
 
                     case 'DOGRU_TAHMIN':
-                        tahminMessageEkle(v.nick || '?', '✅ Doğru bildi! (+' + (v.score || 0) + ' score)', 'dogru');
+                        tahminMessageEkle(v.nick || '?', '✅ Doğru bildi! (+' + (v.score || 0) + ' puan)', 'dogru');
                         oyuncuDogruIsaretle(v.nick);
                         oyuncuPuanGuncelle(v.nick, v.toplamPuan);
                         if (v.nick === benimNick) {
                             markCorrectGuessm = true;
                             tahminInputKapat();
-                            toast('🎉 Doğru! +' + (v.score || 0) + ' score!');
+                            toast('🎉 Doğru! +' + (v.score || 0) + ' puan!');
                         } else {
                             toast('🎉 ' + v.nick + ' doğru bildi!');
                         }
@@ -247,6 +336,9 @@
 
                     case 'OYUN_BITTI':
                         oyunBitti(v);
+                        break;
+                    case 'SISTEM':
+                        sistemMessageEkle(v.mesaj || '');
                         break;
                 }
             }

@@ -20,6 +20,8 @@ public class RoomState {
     private int roundNumber = 0;
     private int remainingTime = 80;
     private int duration = 80;
+    private String roomCode;
+    private boolean historySaved = false;
     private ScheduledFuture<?> timerFuture;
 
     public void addSession(Session s) {
@@ -125,6 +127,13 @@ public class RoomState {
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
+    public String getPlayerNames() {
+        return sessionNickMap.values().stream()
+                .filter(n -> !n.equals("?"))
+                .distinct()
+                .collect(Collectors.joining(", "));
+    }
+
     public int decreaseTime() { return --remainingTime; }
     public int getRemainingTime() { return remainingTime; }
     public void setRemainingTime(int s) { this.remainingTime = s; this.duration = s; }
@@ -139,6 +148,11 @@ public class RoomState {
     public void setCorrectGuessCount(int n) { /* JSF/WebSocket compatibility no-op. */ }
 
     public List<String> getDrawingHistory() { return drawingHistory; }
+
+    public String getRoomCode() { return roomCode; }
+    public void setRoomCode(String roomCode) { this.roomCode = roomCode; }
+    public boolean isHistorySaved() { return historySaved; }
+    public void setHistorySaved(boolean historySaved) { this.historySaved = historySaved; }
 
     public ScheduledFuture<?> getTimerFuture() { return timerFuture; }
     public void setTimerFuture(ScheduledFuture<?> f) { this.timerFuture = f; }

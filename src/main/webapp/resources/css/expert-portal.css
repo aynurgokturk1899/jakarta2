@@ -64,13 +64,13 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); colo
 .htable tbody tr { border-bottom: 1px solid #f0fdf4; transition: background 0.15s; }
 .htable tbody tr:last-child { border-bottom: none; }
 .htable tbody tr:hover { background: #f7fef9; }
-.htable tbody td { padding: 13px 18px; font-size: 0.86rem; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.htable tbody td { padding: 13px 18px; font-size: 0.86rem; vertical-align: middle; overflow: visible; text-overflow: clip; white-space: normal; }
 
 /* Tablo Sütun Genişlikleri */
-#patientTabloForm .htable th:nth-child(1), #patientTabloForm .htable td:nth-child(1) { width: 22%; }
-#patientTabloForm .htable th:nth-child(2), #patientTabloForm .htable td:nth-child(2) { width: 28%; }
-#patientTabloForm .htable th:nth-child(3), #patientTabloForm .htable td:nth-child(3) { width: 20%; }
-#patientTabloForm .htable th:nth-child(4), #patientTabloForm .htable td:nth-child(4) { width: 20%; }
+#patientTabloForm .htable th:nth-child(1), #patientTabloForm .htable td:nth-child(1) { width: 20%; }
+#patientTabloForm .htable th:nth-child(2), #patientTabloForm .htable td:nth-child(2) { width: 30%; }
+#patientTabloForm .htable th:nth-child(3), #patientTabloForm .htable td:nth-child(3) { width: 26%; }
+#patientTabloForm .htable th:nth-child(4), #patientTabloForm .htable td:nth-child(4) { width: 14%; }
 #patientTabloForm .htable th:nth-child(5), #patientTabloForm .htable td:nth-child(5) { width: 10%; text-align: center; }
 
 .data-card-messages .htable th:nth-child(1), .data-card-messages .htable td:nth-child(1) { width: 20%; }
@@ -80,6 +80,12 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); colo
 
 .badge-info { background:#e0f2fe;color:#0369a1;border-radius:6px;padding:2px 8px;font-size:0.72rem;font-weight:700; display: inline-block; }
 .badge-body { background:#f0fdf4;color:#15803d;border-radius:6px;padding:2px 8px;font-size:0.72rem;font-weight:700; display: inline-block; }
+.patient-identity { display:flex; align-items:center; gap:10px; min-width:0; }
+.patient-name { font-weight:700; overflow-wrap:anywhere; }
+.health-note { background:#fdf2f8; color:#be185d; border:1px solid #fbcfe8; padding:6px 10px; border-radius:10px; font-size:0.76rem; line-height:1.35; font-weight:700; display:inline-flex; align-items:flex-start; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.muted-text { color:#cbd5e1; font-size:0.75rem; }
+.contact-stack { font-size:0.8rem; color:#475569; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }
+.contact-stack i { color:#94a3b8; }
 .btn-ico { width:32px;height:32px;border-radius:8px;border:none;display:inline-flex;align-items:center;justify-content:center;font-size:0.82rem;cursor:pointer;transition:all 0.18s;text-decoration:none; }
 .btn-ico:hover { transform: scale(1.1); }
 .btn-ico-msg { background:#eff6ff;color:#2563eb; }

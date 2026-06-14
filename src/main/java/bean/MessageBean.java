@@ -43,10 +43,17 @@ public class MessageBean implements Serializable {
             this.recipientId = recipient.getId();
         }
         User k = getCurrentUser();
+        String recipientParam = recipientId == null ? "" : "&recipientId=" + recipientId;
         if (k != null && RoleEnum.PATIENT.equals(k.getRole())) {
-            return "send_message?faces-redirect=true";
+            return "send_message?faces-redirect=true" + recipientParam;
         }
-        return "expert_message?faces-redirect=true";
+        return "expert_message?faces-redirect=true" + recipientParam;
+    }
+
+    public void loadSelectedRecipient() {
+        if (recipientId != null && selectedRecipient == null) {
+            selectedRecipient = userFacade.find(recipientId);
+        }
     }
 
     public String sendMessage() {
@@ -74,7 +81,7 @@ public class MessageBean implements Serializable {
 
             FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Başarılı", "Messageınız gönderildi."));
+                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Başarılı", "Mesajınız gönderildi."));
 
             // Yönlendirme
             if (RoleEnum.PATIENT.equals(sender.getRole()))   return "dashboard?faces-redirect=true";

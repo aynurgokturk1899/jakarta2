@@ -4,11 +4,11 @@
                 xmlns:f="http://xmlns.jcp.org/jsf/core"
                 xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
 
-    <ui:define name="title">Diyetisyen Paneli - Dashboard</ui:define>
+    <ui:define name="title">Diyetisyen Paneli</ui:define>
 
     <ui:define name="header-text">
         <h3>Hoş Geldiniz, Dyt. #{loginBean.loggedInUser.username} 🌿</h3>
-        <p>Bugün danışanlarınızın sağlık statusunu takip edin</p>
+        <p>Bugün danışanlarınızın sağlık durumunu takip edin</p>
     </ui:define>
 
     <ui:define name="content">
@@ -23,8 +23,8 @@
             <div class="col-md-6">
                 <h:link outcome="expert_message" styleClass="kpi-card kpi-green text-decoration-none">
                     <div class="kpi-icon">💬</div>
-                    <div class="kpi-label">Hasta Messageları</div>
-                    <div class="kpi-value">#{messageBean.incomingMessages.size()} Message</div>
+                    <div class="kpi-label">Hasta Mesajları</div>
+                    <div class="kpi-value">#{messageBean.incomingMessages.size()} Mesaj</div>
                 </h:link>
             </div>
         </div>
@@ -38,28 +38,28 @@
                 <h:dataTable value="#{dietitianBean.myPatients}" var="h" styleClass="htable">
                     <h:column>
                         <f:facet name="header">Danışan</f:facet>
-                        <div style="display:flex;align-items:center;gap:10px;">
+                        <div class="patient-identity">
                             <div class="msg-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
-                            <span style="font-weight:700;">#{h.username}</span>
+                            <span class="patient-name">#{h.username}</span>
                         </div>
                     </h:column>
 
                     <h:column>
                         <f:facet name="header">Hastalık Notu</f:facet>
                         <h:panelGroup rendered="#{not empty h.healthInfo}">
-                            <div style="background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center;" title="#{h.healthInfo}">
+                            <div class="health-note" title="#{h.healthInfo}">
                                 <i class="fas fa-heartbeat me-1"></i>
-                                <h:outputText value="#{h.healthInfo.length() gt 12 ? h.healthInfo.substring(0,10).concat('...') : h.healthInfo}" />
+                                <h:outputText value="#{h.healthInfo}" />
                             </div>
                         </h:panelGroup>
-                        <h:outputText value="Yok" rendered="#{empty h.healthInfo}" style="color:#e2e8f0; font-size: 0.75rem;"/>
+                        <h:outputText value="Yok" rendered="#{empty h.healthInfo}" styleClass="muted-text"/>
                     </h:column>
 
                     <h:column>
                         <f:facet name="header">TC / E-posta</f:facet>
-                        <div style="font-size:0.8rem;color:#475569;">
-                            <div><i class="fas fa-id-card me-1" style="color:#94a3b8;"></i>#{h.tcNo}</div>
-                            <div><i class="fas fa-at me-1" style="color:#94a3b8;"></i>#{h.email}</div>
+                        <div class="contact-stack">
+                            <div><i class="fas fa-id-card me-1"></i>#{h.tcNo}</div>
+                            <div><i class="fas fa-at me-1"></i>#{h.email}</div>
                         </div>
                     </h:column>
 
@@ -72,7 +72,7 @@
                     <h:column>
                         <f:facet name="header">İşlem</f:facet>
                         <div style="text-align:center;">
-                            <h:commandLink action="#{messageBean.prepare(h)}" styleClass="btn-ico btn-ico-msg" title="Message">
+                            <h:commandLink action="#{messageBean.prepare(h)}" styleClass="btn-ico btn-ico-msg" title="Mesaj">
                                 <i class="fas fa-envelope"></i>
                             </h:commandLink>
                         </div>
@@ -83,7 +83,7 @@
 
         <div class="data-card data-card-messages">
             <div class="data-card-header">
-                <div class="data-card-title"><span class="dot" style="background:#f59e0b;"></span>Gelen Messagelar</div>
+                <div class="data-card-title"><span class="dot" style="background:#f59e0b;"></span>Gelen Mesajlar</div>
                 <span class="badge-info">#{messageBean.incomingMessages.size()} mesaj</span>
             </div>
             <h:dataTable value="#{messageBean.incomingMessages}" var="m" styleClass="htable">
@@ -95,7 +95,7 @@
                     </div>
                 </h:column>
                 <h:column>
-                    <f:facet name="header">Message</f:facet>
+                    <f:facet name="header">Mesaj</f:facet>
                     <span class="truncate" style="font-size:0.85rem;color:#475569;">#{m.content}</span>
                 </h:column>
                 <h:column>

@@ -12,7 +12,7 @@
 
     <ui:define name="header-text">
         <h2>Danışan Yemek Takibi</h2>
-        <p>Hastalarınızın dietitian tarafından hazırlanan beslenme planlarını görüntüleyin</p>
+        <p>Hastalarınızın diyetisyen tarafından hazırlanan beslenme planlarını görüntüleyin</p>
     </ui:define>
 
     <ui:define name="header-right">
@@ -28,7 +28,7 @@
                     <span class="stripe stripe-cyan"></span>
                     Danışan Seçin
                 </div>
-                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">#{doctorBean.myPatients.size()} patient</span>
+                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">#{doctorBean.myPatients.size()} hasta</span>
             </div>
 
             <div class="patient-grid">
@@ -51,7 +51,7 @@
             </div>
 
             <h:panelGroup rendered="#{empty doctorBean.myPatients}" layout="block">
-                <div class="empty-state"><i class="fas fa-user-slash"></i><p>Kayıtlı patient bulunamadı</p></div>
+                <div class="empty-state"><i class="fas fa-user-slash"></i><p>Kayıtlı hasta bulunamadı</p></div>
             </h:panelGroup>
         </div>
 
@@ -89,13 +89,13 @@
                         <div class="empty-state">
                             <i class="fas fa-salad"></i>
                             <p>Henüz beslenme planı girilmemiş</p>
-                            <small>Diyetisyen bu patient için plan oluşturduğunda burada görünecek.</small>
+                            <small>Diyetisyen bu hasta için plan oluşturduğunda burada görünecek.</small>
                         </div>
                     </h:panelGroup>
 
                     <div class="info-bar">
                         <i class="fas fa-info-circle"></i>
-                        Bu liste dietitian tarafından güncellenmektedir. Doktor portalı üzerinden yalnızca bilgilendirme amaçlı görüntülenir.
+                        Bu liste diyetisyen tarafından güncellenmektedir. Doktor portalı üzerinden yalnızca bilgilendirme amaçlı görüntülenir.
                     </div>
                 </div>
             </h:panelGroup>
